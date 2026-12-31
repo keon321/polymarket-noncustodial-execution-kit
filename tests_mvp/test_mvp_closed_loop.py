@@ -72,7 +72,7 @@ class ClosedLoop(unittest.TestCase):
         wallet = re.compile(r"0" + r"x[0-9a-fA-F]{40}")
         secret = re.compile(r"-----BEGIN (?:RSA |EC |OPENSSH )?PRIVATE KEY-----")
         for path in ROOT.rglob("*"):
-            if not path.is_file() or "__pycache__" in path.parts:
+            if not path.is_file() or "__pycache__" in path.parts or ".git" in path.parts:
                 continue
             text = path.read_text(encoding="utf-8-sig")
             self.assertIsNone(wallet.search(text), str(path))
